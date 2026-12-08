@@ -1,0 +1,63 @@
+(node:9500) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Web Lab 9 - Books API
+
+Root 1. GET all books
+  GET http://localhost:5000/books [200 OK, 235B, 441ms]
+  Pass  Status 200
+  Pass  Returns an array
+
+Root 2. POST new book
+  POST http://localhost:5000/books [201 Created, 359B, 533ms]
+  Pass  Status 201
+  Pass  Book fields returned
+
+Root 3. POST missing author (400)
+  POST http://localhost:5000/books [400 Bad Request, 248B, 4ms]
+  Pass  Status 400
+
+Root 4. GET book by title
+  GET http://localhost:5000/books/Refactoring [200 OK, 354B, 217ms]
+  Pass  Status 200
+  Pass  Correct book
+
+Root 5. GET all books (count +1)
+  GET http://localhost:5000/books [200 OK, 356B, 93ms]
+  Pass  Status 200
+  Pass  One more book than before
+
+Root 6. DELETE book
+  DELETE http://localhost:5000/books/Refactoring [200 OK, 274B, 136ms]
+  Pass  Status 200
+  Pass  Success message
+
+Root 7. GET deleted book (404)
+  GET http://localhost:5000/books/Refactoring [404 Not Found, 270B, 151ms]
+  Pass  Status 404
+  Pass  Not found message
+
+Root 8. DELETE missing book (404)
+  DELETE http://localhost:5000/books/Does%20Not%20Exist [404 Not Found, 270B, 123ms]
+  Pass  Status 404
+
+--------------------------------------------------------------------
+|                         |           executed |            failed |
+--------------------------+--------------------+--------------------
+|              iterations |                  1 |                 0 |
+--------------------------+--------------------+--------------------
+|                requests |                  8 |                 0 |
+--------------------------+--------------------+--------------------
+|            test-scripts |                  8 |                 0 |
+--------------------------+--------------------+--------------------
+|      prerequest-scripts |                  0 |                 0 |
+--------------------------+--------------------+--------------------
+|              assertions |                 14 |                 0 |
+--------------------------------------------------------------------
+| total run duration: 2.3s                                         |
+--------------------------------------------------------------------
+| total data received: 464B (approx)                               |
+--------------------------------------------------------------------
+| average response time: 212ms [min: 4ms, max: 533ms, s.d.: 169ms] |
+--------------------------------------------------------------------
